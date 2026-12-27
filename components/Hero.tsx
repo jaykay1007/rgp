@@ -19,7 +19,6 @@ const headline: { text: string; accent?: boolean }[][] = [
 const prints = HERO_PRINTS
 
 const stats = [
-  { stat: "40", label: "years in offset printing" },
   { stat: "50K+", label: "projects printed" },
   { stat: "5.0★", label: "Google rating" },
 ]
@@ -113,7 +112,7 @@ export default function Hero() {
                 transition={{ duration: 0.8, ease }}
                 className="mb-4 text-[13px] font-semibold tracking-tight text-accent sm:text-[15px]"
               >
-                40 years of experience in offset printing · Bhavani, Erode
+                Offset printing press · Bhavani, Erode
               </motion.p>
 
               <h1 className="font-display text-[clamp(32px,min(7.4vw,11.5vh),104px)] font-bold leading-[1.02] tracking-[-0.04em]">
@@ -128,7 +127,7 @@ export default function Hero() {
                         className={`inline-block ${word.accent ? "text-gradient-ink pb-[0.08em]" : ""}`}
                       >
                         {word.text}
-                        {wi < line.length - 1 && " "}
+                        {(wi < line.length - 1 || li < headline.length - 1) && " "}
                       </motion.span>
                     ))}
                   </span>
@@ -216,7 +215,7 @@ export default function Hero() {
 
             <motion.dl
               style={{ opacity: statsOpacity, y: statsY }}
-              className="absolute inset-x-0 bottom-[clamp(20px,4.5vh,48px)] z-20 mx-auto grid w-full max-w-[560px] grid-cols-3 divide-x divide-ink-300/70 px-6"
+              className="absolute inset-x-0 bottom-[clamp(20px,4.5vh,48px)] z-20 mx-auto grid w-full max-w-[400px] grid-cols-2 divide-x divide-ink-300/70 px-6"
             >
               {stats.map((s) => (
                 <div key={s.label} className="px-2 text-center">

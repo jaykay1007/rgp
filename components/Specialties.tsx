@@ -3,7 +3,6 @@
 import { useRef } from "react"
 import { motion, useInView } from "framer-motion"
 import { Printer, Layers, Palette, Scissors, Leaf, Zap, ShieldCheck, Clock } from "lucide-react"
-import { SITE_CONFIG } from "@/lib/seo-config"
 
 const specialties = [
   {
@@ -139,10 +138,9 @@ export default function Specialties() {
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.9, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-px rounded-2xl overflow-hidden bg-ink-200"
+          className="mt-20 grid grid-cols-1 sm:grid-cols-3 gap-px rounded-2xl overflow-hidden bg-ink-200"
         >
           {[
-            { stat: `${SITE_CONFIG.yearsInBusiness}+`, label: "Years on press" },
             { stat: "50,000+", label: "Projects shipped" },
             { stat: "6", label: "Days open a week" },
             { stat: "8", label: "Districts served" },

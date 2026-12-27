@@ -17,14 +17,14 @@ export const generateLocalBusinessSchema = () => ({
   alternateName: [
     "Raja Ganapathi Offset",
     "Rajaganapathi Offset Press",
-    "Raja Ganapathi Press Bhavani",
+    "Raja Ganapathi Press",
+    "ராஜா கணபதி ஆஃப்செட்",
     "RGP Offset Bhavani",
   ],
-  description: `Offset printing press in Bhavani since ${SITE_CONFIG.foundingYear}. Specializing in wedding invitations, digital & PVC visiting cards, monthly & daily calendars, die-cut sticker labels, business stationery, brochures and commercial multicolour offset printing. Serving Bhavani, Erode, Komarapalayam, Anthiyur, Gobi and surrounding areas in Tamil Nadu.`,
+  description: `Offset printing press in Bhavani. Specializing in wedding invitations, digital & PVC visiting cards, monthly & daily calendars, die-cut sticker labels, business stationery, brochures and commercial multicolour offset printing. Serving Bhavani, Erode, Komarapalayam, Anthiyur, Gobi and surrounding areas in Tamil Nadu.`,
   url: SITE_CONFIG.domain,
   telephone: CONTACT_INFO.phone,
   email: CONTACT_INFO.email,
-  foundingDate: `${SITE_CONFIG.foundingYear}`,
   image: [
     `${SITE_CONFIG.domain}/opengraph-image`,
     `${SITE_CONFIG.domain}/images/collections/gold-finance-poster-tamil.jpg`,
@@ -74,6 +74,7 @@ export const generateLocalBusinessSchema = () => ({
     "https://www.facebook.com/rajaganapathioffset",
     "https://www.instagram.com/rajaganapathioffset",
   ],
+  knowsLanguage: ["ta", "en"],
   contactPoint: {
     "@type": "ContactPoint",
     telephone: CONTACT_INFO.phone,
@@ -83,32 +84,6 @@ export const generateLocalBusinessSchema = () => ({
   },
   // No aggregateRating/review here on purpose: Google does not show stars for
   // a business's own reviews of itself, and the figures must never be invented.
-});
-
-// Organization Schema
-export const generateOrganizationSchema = () => ({
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": `${SITE_CONFIG.domain}/#organization`,
-  name: SITE_CONFIG.legalName,
-  url: SITE_CONFIG.domain,
-  logo: `${SITE_CONFIG.domain}/apple-icon`,
-  foundingDate: `${SITE_CONFIG.foundingYear}`,
-  description: `Established in ${SITE_CONFIG.foundingYear}, Raja Ganapathi Offset is a trusted offset printing press in Bhavani, Tamil Nadu. With ${SITE_CONFIG.yearsInBusiness}+ years of experience, we provide quality printing services.`,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: CONTACT_INFO.address.street,
-    addressLocality: CONTACT_INFO.address.city,
-    addressRegion: CONTACT_INFO.address.state,
-    postalCode: CONTACT_INFO.address.pincode,
-    addressCountry: CONTACT_INFO.address.countryCode,
-  },
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: CONTACT_INFO.phone,
-    contactType: "customer service",
-    email: CONTACT_INFO.email,
-  },
 });
 
 // Services ItemList Schema — derived from lib/services-data.ts (the single
@@ -128,6 +103,7 @@ export const generateServiceSchema = () => ({
       "@id": `${SITE_CONFIG.domain}/services/${service.slug}`,
       name: service.name,
       description: service.summary,
+      provider: { "@id": `${SITE_CONFIG.domain}/#localbusiness` },
       url: `${SITE_CONFIG.domain}/services/${service.slug}`,
     },
   })),
@@ -148,20 +124,6 @@ export const generateFAQSchema = () => ({
   })),
 });
 
-// BreadcrumbList Schema
-export const generateBreadcrumbSchema = (
-  items: Array<{ name: string; url: string }>
-) => ({
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: items.map((item, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    name: item.name,
-    item: item.url,
-  })),
-});
-
 // WebSite Schema with SearchAction
 export const generateWebsiteSchema = () => ({
   "@context": "https://schema.org",
@@ -169,45 +131,19 @@ export const generateWebsiteSchema = () => ({
   "@id": `${SITE_CONFIG.domain}/#website`,
   name: SITE_CONFIG.name,
   url: SITE_CONFIG.domain,
-  description: `Official website of ${SITE_CONFIG.legalName} - Offset printing press in Bhavani, Tamil Nadu since ${SITE_CONFIG.foundingYear}.`,
-  publisher: {
-    "@type": "Organization",
-    "@id": `${SITE_CONFIG.domain}/#organization`,
-  },
+  description: `Official website of ${SITE_CONFIG.legalName} - Offset printing press in Bhavani, Tamil Nadu.`,
+  publisher: { "@id": `${SITE_CONFIG.domain}/#localbusiness` },
   // No SearchAction: the site has no /search route, and pointing Google at a
   // nonexistent endpoint invalidates the sitelinks-searchbox markup.
   inLanguage: ["en", "ta"],
 });
 
-// WebPage Schema
-export const generateWebPageSchema = (
-  title: string,
-  description: string,
-  url: string
-) => ({
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": `${url}#webpage`,
-  url: url,
-  name: title,
-  description: description,
-  isPartOf: {
-    "@type": "WebSite",
-    "@id": `${SITE_CONFIG.domain}/#website`,
-  },
-  about: {
-    "@type": "LocalBusiness",
-    "@id": `${SITE_CONFIG.domain}/#localbusiness`,
-  },
-  inLanguage: "en",
-});
-
-// Site-wide entity graph (WebSite + Organization + LocalBusiness). Safe on
+// Site-wide entity graph (WebSite + LocalBusiness, which is itself an
+// Organization, so a second Organization node would only duplicate it). Safe on
 // every page — these describe the business, not any specific page's content.
 export const getSiteWideStructuredData = () =>
   JSON.stringify([
     generateWebsiteSchema(),
-    generateOrganizationSchema(),
     generateLocalBusinessSchema(),
   ]);
 

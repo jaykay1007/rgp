@@ -4,6 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, MapPin, Phone, Mail } from "lucide-react"
 import { CONTACT_INFO } from "@/lib/seo-config"
+import { guides } from "@/lib/guides-data"
 
 const services = [
   { label: "Multicolour Offset Printing", href: "/services/multicolour-offset-printing" },
@@ -84,7 +85,7 @@ export default function Footer() {
             </Link>
             <p className="text-[14px] text-white/55 leading-relaxed max-w-sm">
               Multicolour offset printing press in Bhavani, Erode — wedding cards, visiting cards,
-              calendars, sticker labels, brochures and books. Since 1997.
+              calendars, sticker labels, brochures and books.
             </p>
             <div className="mt-6 space-y-3">
               <a
@@ -169,45 +170,24 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Popular searches — each anchor points at its own topical page so
-            internal link equity is distributed instead of piling onto one URL */}
-        <div className="py-10 border-b border-white/10">
+        <nav aria-label="Printing guides" className="py-10 border-b border-white/10">
           <h3 className="text-[12px] font-semibold text-white/80 uppercase tracking-wider mb-4">
-            Popular searches
+            <Link href="/guides" className="hover:text-white transition-colors">Printing guides</Link>
           </h3>
-          <div className="flex flex-wrap gap-2">
-            {[
-              { k: "printing press bhavani", href: "/printing-press-bhavani-erode" },
-              { k: "offset printing erode", href: "/printing-press/erode" },
-              { k: "wedding card printing bhavani", href: "/services/wedding-invitations" },
-              { k: "visiting card printing erode", href: "/services/visiting-cards" },
-              { k: "multicolor offset printing tamil nadu", href: "/services/multicolour-offset-printing" },
-              { k: "bulk printing erode district", href: "/services/multicolour-offset-printing" },
-              { k: "bhavani jamakkalam brochure", href: "/services/bhavani-jamakkalam-brochures" },
-              { k: "calendar printing bhavani", href: "/services/calendar-printing" },
-              { k: "daily calendar printing erode", href: "/services/calendar-printing" },
-              { k: "letterhead printing erode", href: "/services/business-stationery" },
-              { k: "brochure printing komarapalayam", href: "/printing-press/komarapalayam" },
-              { k: "catalog printing erode", href: "/services/brochures" },
-              { k: "sticker label printing erode", href: "/services/sticker-labels" },
-              { k: "pvc visiting card bhavani", href: "/services/visiting-cards" },
-              { k: "bag printing bhavani", href: "/services/bag-printing" },
-              { k: "bill book printing bhavani", href: "/services/stationery-printing" },
-            ].map(({ k, href }) => (
-              <Link
-                key={k}
-                href={href}
-                className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] text-white/55 hover:bg-white/10 hover:text-white transition-all"
-              >
-                {k}
-              </Link>
+          <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+            {guides.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/guides/${g.slug}`} className="text-[13px] text-white/60 hover:text-white transition-colors">
+                  {g.title}
+                </Link>
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+        </nav>
 
         <div className="pt-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="text-[12px] text-white/50">
-            © {new Date().getFullYear()} Raja Ganapathi Offset Printers · Bhavani, Erode · Since 1997
+            © {new Date().getFullYear()} Raja Ganapathi Offset Printers · Bhavani, Erode
           </div>
           <div className="flex items-center gap-6">
             <Link href="/#faq" className="text-[12px] text-white/50 hover:text-white transition-colors">

@@ -6,8 +6,6 @@ export const SITE_CONFIG = {
   legalName: "Raja Ganapathi Offset Printers",
   tagline: "Offset Printing Press in Bhavani",
   domain: "https://www.rajaganapathioffset.in",
-  foundingYear: 1997,
-  yearsInBusiness: new Date().getFullYear() - 1997,
 } as const;
 
 export const CONTACT_INFO = {
@@ -48,72 +46,9 @@ export const BUSINESS_HOURS = {
   sunday: "Closed",
 } as const;
 
-// Primary keywords targeting #1 position
-export const PRIMARY_KEYWORDS = [
-  "printing press bhavani",
-  "offset printing bhavani",
-  "rajaganapathi offset press",
-  "raja ganapathi press bhavani",
-  "best printing press bhavani",
-  "multicolor printing bhavani",
-  "wedding card printing bhavani",
-  "visiting card printing bhavani",
-] as const;
-
-// Secondary location-based keywords
-export const LOCATION_KEYWORDS = [
-  "printing press erode",
-  "offset printing erode district",
-  "printing services komarapalayam",
-  "offset printing anthiyur",
-  "printing press gobi",
-  "commercial printing moorodu",
-  "multicolor printing erode",
-  "wedding cards erode",
-  "printing near bhavani bus stand",
-] as const;
-
-// Service-specific keywords
-export const SERVICE_KEYWORDS = [
-  "wedding invitation printing",
-  "marriage card printing tamil nadu",
-  "business card printing bhavani",
-  "pvc visiting card printing",
-  "calendar printing bhavani",
-  "daily calendar printing erode",
-  "letterhead printing erode",
-  "bill book printing bhavani",
-  "brochure printing services",
-  "catalog printing erode",
-  "die cut sticker printing bhavani",
-  "sticker label printing erode district",
-  "poster printing bhavani",
-  "pamphlet printing erode",
-  "book printing tamil nadu",
-  "textile sample book printing",
-  "tamil calendar printing",
-  "bhavani jamakkalam brochures",
-] as const;
-
-// Long-tail keywords for better targeting
-export const LONGTAIL_KEYWORDS = [
-  "best quality offset printing press in bhavani",
-  "affordable wedding card printing bhavani erode",
-  "multicolor offset printing services near me",
-  "professional visiting card printing bhavani",
-  "bulk printing services erode district",
-  "custom wedding invitation design bhavani",
-  "commercial printing solutions tamil nadu",
-  "trusted printing press since 1997 bhavani",
-] as const;
-
-// All keywords combined
-export const ALL_KEYWORDS = [
-  ...PRIMARY_KEYWORDS,
-  ...LOCATION_KEYWORDS,
-  ...SERVICE_KEYWORDS,
-  ...LONGTAIL_KEYWORDS,
-] as const;
+// Bump when page content really changes; it feeds sitemap <lastmod>. Search
+// engines stop trusting lastmod if it moves on every build.
+export const CONTENT_UPDATED = "2026-12-27";
 
 // Service areas for local SEO
 export const SERVICE_AREAS = [
@@ -138,12 +73,8 @@ export const FAQ_DATA = [
     answer: "We offer comprehensive printing services including multicolor offset printing, wedding invitations, visiting cards, digital & PVC visiting cards, monthly & daily calendars, die-cut sticker labels, business stationery (letterheads, bill books, envelopes), brochures, catalogs, book printing, bag printing, promotional materials, and specialized services like textile sample books and Bhavani Jamakkalam brochures.",
   },
   {
-    question: "How long has Raja Ganapathi Offset been in business?",
-    answer: `Raja Ganapathi Offset has been serving customers in Bhavani and Erode district since 1997. We have printed in the same town for over ${new Date().getFullYear() - 1997} years.`,
-  },
-  {
     question: "What areas do you serve from your Bhavani location?",
-    answer: "We serve customers across Erode district including Bhavani, Erode, Komarapalayam, Anthiyur, Gobi, Moorodu, Sathyamangalam, and Perundurai. We also accept orders from across Tamil Nadu with delivery options available.",
+    answer: "We serve Bhavani, Erode, Anthiyur, Gobichettipalayam (Gobi), Sathyamangalam and Perundurai in Erode district, and Komarapalayam in neighbouring Namakkal district. We also accept orders from across Tamil Nadu with delivery options available.",
   },
   {
     question: "What are your business hours?",
@@ -171,7 +102,7 @@ export const FAQ_DATA = [
   },
   {
     question: "Where is Raja Ganapathi Offset located in Bhavani?",
-    answer: "We are located at 24 Palani Andavar Kovil Street, Bhavani - 638301 (Opposite CSI School). We are easily accessible from the main Bhavani bus stand and have been a landmark printing press in the area since 1997.",
+    answer: "We are located at 24 Palani Andavar Kovil Street, Bhavani - 638301 (Opposite CSI School). We are easily accessible from the main Bhavani bus stand and are a well-known printing press in the area.",
   },
 ] as const;
 
@@ -221,27 +152,3 @@ export const getFullAddress = () => {
   return `${addr.street}, ${addr.landmark}, ${addr.city} - ${addr.pincode}, ${addr.district}, ${addr.state}`;
 };
 
-// Generate meta description with keywords
-export const generateMetaDescription = (page?: string) => {
-  const base = `Raja Ganapathi Offset - Offset printing press in Bhavani since 1997. `;
-  
-  switch (page) {
-    case "home":
-      return `${base}Specializing in wedding invitations, visiting cards, calendars, sticker labels, business stationery and brochures. Serving Bhavani, Erode, Komarapalayam, Anthiyur, Gobi. Call +91 9994466277.`;
-    case "services":
-      return `Explore our comprehensive printing services - multicolor offset printing, wedding cards, visiting cards, calendars, sticker labels, letterheads, brochures, and more. Quality printing in Bhavani, Erode district.`;
-    case "contact":
-      return `Contact Raja Ganapathi Offset Press in Bhavani. Address: 24 Palani Andavar Kovil Street, Bhavani 638301. Phone: +91 9994466277. Email: rgpbvn@gmail.com.`;
-    default:
-      return `${base}Quality printing services for wedding cards, visiting cards, calendars, sticker labels and brochures in Bhavani, Erode, Tamil Nadu. ${SITE_CONFIG.yearsInBusiness}+ years of excellence.`;
-  }
-};
-
-// Generate page title with branding
-export const generatePageTitle = (pageTitle?: string) => {
-  const brand = "Raja Ganapathi Offset | Printing Press Bhavani";
-  if (!pageTitle) {
-    return `${brand} | Wedding Cards, Visiting Cards, Offset Printing Since 1997`;
-  }
-  return `${pageTitle} | ${brand}`;
-};

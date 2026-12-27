@@ -26,7 +26,7 @@ export default function WhyChooseUs() {
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6"
           >
-            <p className="text-eyebrow uppercase text-accent mb-5">Since 1997</p>
+            <p className="text-eyebrow uppercase text-accent mb-5">Why choose us</p>
             <h2 className="font-display font-semibold text-ink-900 tracking-[-0.025em] text-[clamp(40px,6vw,72px)] leading-[1.02] text-balance">
               An offset press,
               <span className="text-gradient-blue"> run by the people who print.</span>

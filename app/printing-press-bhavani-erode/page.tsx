@@ -5,48 +5,58 @@ import Header from "@/components/Header"
 import PageHero from "@/components/PageHero"
 import Footer from "@/components/Footer"
 import { SITE_CONFIG, CONTACT_INFO, getFullAddress } from "@/lib/seo-config"
-import { getAuthorityPageSchemaJSON } from "@/lib/authority-page-schema"
+import { getAuthorityPageSchemaJSON, type PageFAQ } from "@/lib/authority-page-schema"
 
-// Computed once so "years of excellence" copy never goes stale.
-const YEARS = SITE_CONFIG.yearsInBusiness
+
+const faqs: PageFAQ[] = [
+  {
+    q: "What types of printing services does Raja Ganapathi Offset offer in Bhavani?",
+    a: "We offer comprehensive printing services including multicolor offset printing, wedding card printing, visiting card printing, business stationery (letterheads, bill books, envelopes), brochure printing, catalog printing, monthly and daily calendar printing, die-cut sticker label printing, digital and PVC visiting cards, bag printing (paper, cloth, jute, non-woven), book printing, poster printing, certificate printing, ID card printing, and finishing services like lamination, die-cutting, numbering and binding."
+  },
+  {
+    q: "Which areas do you serve from your Bhavani location?",
+    a: "We serve customers across Bhavani, Erode, Komarapalayam, Anthiyur, Gobichettipalayam (Gobi), Perundurai, Sathyamangalam, Mettur, Sankagiri, Salem nearby areas, Namakkal border areas, Tiruchengode, Pallipalayam, Chithode, Modakurichi, Kavindapadi, Ammapet, and all surrounding towns and villages in Erode district and Tamil Nadu. Delivery services available."
+  },
+  {
+    q: "What are your business hours and contact details?",
+    a: "We are open Monday to Saturday from 9:30 AM to 2:00 PM and 4:00 PM to 8:00 PM. Closed on Sundays. You can reach us at +91 9994466277 or email us at rgpbvn@gmail.com. Visit us at 24 Palani Andavar Kovil Street, Bhavani - 638301 (Opposite CSI School)."
+  },
+  {
+    q: "Do you offer custom wedding card design services?",
+    a: "Yes, we specialize in custom wedding invitation design and printing. Our services include traditional Tamil wedding cards, modern minimalist and bilingual designs, rich multicolour printing on premium card stocks, die-cut shapes, and complete design consultation. We work with you to create unique invitations that match your wedding theme and budget."
+  },
+  {
+    q: "What is the minimum order quantity for offset printing?",
+    a: "Offset printing becomes cost-effective from around 1,000 sheets. Below that we suggest a short-run option, and digital or PVC visiting cards start from a box of 100."
+  },
+  {
+    q: "Do you provide express or urgent printing services?",
+    a: "Yes, we offer express printing services for urgent orders. Turnaround time depends on the complexity, quantity, and type of printing required. For simple jobs, we can deliver within 24-48 hours. Contact us directly at +91 9994466277 to discuss your timeline and we will do our best to accommodate your urgent requirements."
+  },
+  {
+    q: "What paper quality and finishing options are available?",
+    a: "We offer a wide range of paper options including art paper (various GSM), maplitho, bond paper, card stock, textured papers, pearl card stocks, vinyl and PVC. Finishing options include lamination (gloss/matte), die cutting to any shape, punching, perforation, numbering, calendar binding and various book binding methods."
+  },
+  {
+    q: "Do you offer bag printing services for businesses?",
+    a: "Yes, we offer comprehensive bag printing services including paper bag printing (all sizes), cloth bag printing, cotton bag printing, jute bag printing, non-woven bag printing, carry bag printing, shopping bag printing, logo bag printing, gift bag printing, and promotional bag printing. We can print your logo, brand name, and designs on eco-friendly bags for businesses, events, and promotional purposes."
+  },
+  {
+    q: "Can you handle bulk printing orders for businesses?",
+    a: "Absolutely! We specialize in bulk printing orders for businesses, organizations, and institutions. Our offset printing technology is perfect for large volume orders, offering consistent quality and competitive pricing. We offer special discounts for bulk orders. Whether you need 1,000 or 100,000 pieces, we have the capacity and expertise to deliver on time."
+  },
+  {
+    q: "What makes Raja Ganapathi Offset different from other printing presses?",
+    a: `Our commitment to quality, competitive pricing, fast turnaround times, complete in-house facilities, expert design team, modern printing equipment, wide range of services under one roof, and thousands of satisfied customers make us the preferred choice in Bhavani and Erode district. We combine traditional craftsmanship with modern technology to deliver exceptional results every time.`
+  },
+]
 
 export const metadata: Metadata = {
-  title: "Our Offset Press in Bhavani, Erode",
-  description: "Raja Ganapathi Offset, an offset printing press in Bhavani since 1997. Expert in multicolour offset printing, wedding cards, digital & PVC visiting cards, monthly & daily calendars, die-cut sticker labels, brochures, bill books, letterheads. Serving Bhavani, Erode, Komarapalayam, Anthiyur, Gobi, Salem. Call +91 9994466277.",
-  keywords: [
-    "printing press bhavani",
-    "offset printing bhavani",
-    "printing press erode",
-    "commercial printing bhavani",
-    "multicolor printing bhavani",
-    "wedding card printing bhavani",
-    "visiting card printing erode",
-    "brochure printing komarapalayam",
-    "pvc visiting card bhavani",
-    "bag printing bhavani",
-    "bill book printing erode",
-    "letterhead printing bhavani",
-    "poster printing gobi",
-    "catalog printing erode",
-    "booklet printing bhavani",
-    "die cut sticker printing erode",
-    "label printing bhavani",
-    "envelope printing komarapalayam",
-    "invitation card printing bhavani",
-    "calendar printing erode",
-    "daily calendar printing bhavani",
-    "id card printing bhavani",
-    "certificate printing erode",
-    "paper bag printing erode",
-    "menu card printing bhavani",
-    "printing press near me",
-    "best printing press bhavani",
-    "raja ganapathi offset",
-    "rajaganapathi press bhavani",
-  ],
+  title: "Printing Press in Bhavani",
+  description: "Offset printing press on Palani Andavar Kovil Street, Bhavani. Services, areas served, hours, directions and answers. Call +91 99944 66277.",
   openGraph: {
-    title: "Raja Ganapathi Offset, Offset Printing Press in Bhavani | Since 1997",
-    description: `Trusted printing press serving Bhavani, Erode, Komarapalayam, Anthiyur, Gobi for ${YEARS}+ years. Expert offset printing, wedding cards, calendars, sticker labels, business stationery. Call +91 9994466277`,
+    title: "Raja Ganapathi Offset, Offset Printing Press in Bhavani",
+    description: `Trusted printing press serving Bhavani, Erode, Komarapalayam, Anthiyur, Gobi. Expert offset printing, wedding cards, calendars, sticker labels, business stationery. Call +91 9994466277`,
     url: `${SITE_CONFIG.domain}/printing-press-bhavani-erode`,
     siteName: SITE_CONFIG.name,
     // OG image inherited from app/opengraph-image.tsx (generated, never 404s).
@@ -56,7 +66,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: "Raja Ganapathi Offset | Offset Printing Press, Bhavani",
-    description: `${YEARS}+ years trusted printing press in Bhavani. Wedding cards, visiting cards, calendars, sticker labels, brochures. Serving Erode district. Call +91 9994466277`,
+    description: `Trusted printing press in Bhavani. Wedding cards, visiting cards, calendars, sticker labels, brochures. Serving Erode district. Call +91 9994466277`,
   },
   alternates: {
     canonical: `${SITE_CONFIG.domain}/printing-press-bhavani-erode`,
@@ -78,7 +88,7 @@ export default function PrintingPressBhavaniErodePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: getAuthorityPageSchemaJSON() }}
+        dangerouslySetInnerHTML={{ __html: getAuthorityPageSchemaJSON(faqs) }}
       />
       <div className="min-h-screen bg-white">
         <Header />
@@ -102,7 +112,7 @@ export default function PrintingPressBhavaniErodePage() {
 function HeroSection() {
   return (
     <PageHero
-      eyebrow={`Since 1997 · ${YEARS}+ years on the same press floor`}
+      eyebrow="Bhavani · Erode district"
       title="Raja Ganapathi Offset"
       accent="Offset Printing Press in Bhavani"
       subtitle={
@@ -113,10 +123,9 @@ function HeroSection() {
       }
       primary={{ label: "Call +91 9994466277", href: `tel:${CONTACT_INFO.phoneFormatted}` }}
       stats={[
-        { stat: `${YEARS}+`, label: "Years printing" },
         { stat: "4", label: "Process colours" },
         { stat: "6", label: "Days open a week" },
-        { stat: "1997", label: "Established" },
+        { stat: "8", label: "Districts served" },
       ]}
     />
   )
@@ -133,7 +142,7 @@ function IntroSection() {
           
           <div className="prose prose-lg max-w-none text-ink-600 space-y-6">
             <p className="text-lg leading-relaxed">
-              Established in <strong>1997</strong>, <strong>Raja Ganapathi Offset</strong> has been the cornerstone of quality printing services in <strong>Bhavani, Erode district, Tamil Nadu</strong>. With over <strong>{YEARS} years of dedicated service</strong>, we have earned the trust of thousands of businesses, individuals, and organizations across <strong>Bhavani, Erode, Komarapalayam, Anthiyur, Gobichettipalayam, Perundurai, Sathyamangalam, Mettur, Sankagiri, Salem, Namakkal, Tiruchengode, Pallipalayam, Chithode, Modakurichi, Kavindapadi, Ammapet</strong>, and surrounding regions.
+              <strong>Raja Ganapathi Offset</strong> has been the cornerstone of quality printing services in <strong>Bhavani, Erode district, Tamil Nadu</strong>. We have earned the trust of thousands of businesses, individuals, and organizations across <strong>Bhavani, Erode, Komarapalayam, Anthiyur, Gobichettipalayam, Perundurai, Sathyamangalam, Mettur, Sankagiri, Salem, Namakkal, Tiruchengode, Pallipalayam, Chithode, Modakurichi, Kavindapadi, Ammapet</strong>, and surrounding regions.
             </p>
             
             <p className="text-lg leading-relaxed">
@@ -409,8 +418,8 @@ function WhyChooseSection() {
   const reasons = [
     {
       icon: Award,
-      title: `${YEARS}+ years in Bhavani`,
-      desc: "We have printed from the same town since 1997, so we know what local families and shops need."
+      title: "A local press",
+      desc: "We work in Bhavani, so we know what local families and shops need."
     },
     {
       icon: CheckCircle2,
@@ -641,53 +650,6 @@ function ProcessSection() {
 }
 
 function FAQSection() {
-  const faqs = [
-    {
-      q: "What types of printing services does Raja Ganapathi Offset offer in Bhavani?",
-      a: "We offer comprehensive printing services including multicolor offset printing, wedding card printing, visiting card printing, business stationery (letterheads, bill books, envelopes), brochure printing, catalog printing, monthly and daily calendar printing, die-cut sticker label printing, digital and PVC visiting cards, bag printing (paper, cloth, jute, non-woven), book printing, poster printing, certificate printing, ID card printing, and finishing services like lamination, die-cutting, numbering and binding."
-    },
-    {
-      q: "Which areas do you serve from your Bhavani location?",
-      a: "We serve customers across Bhavani, Erode, Komarapalayam, Anthiyur, Gobichettipalayam (Gobi), Perundurai, Sathyamangalam, Mettur, Sankagiri, Salem nearby areas, Namakkal border areas, Tiruchengode, Pallipalayam, Chithode, Modakurichi, Kavindapadi, Ammapet, and all surrounding towns and villages in Erode district and Tamil Nadu. Delivery services available."
-    },
-    {
-      q: "How long has Raja Ganapathi Offset been in business?",
-      a: `Raja Ganapathi Offset was established in 1997 and has been serving customers in Bhavani and Erode district for over ${YEARS} years. We are one of the most trusted and experienced printing presses in the region with thousands of satisfied customers.`
-    },
-    {
-      q: "What are your business hours and contact details?",
-      a: "We are open Monday to Saturday from 9:30 AM to 2:00 PM and 4:00 PM to 8:00 PM. Closed on Sundays. You can reach us at +91 9994466277 or email us at rgpbvn@gmail.com. Visit us at 24 Palani Andavar Kovil Street, Bhavani - 638301 (Opposite CSI School)."
-    },
-    {
-      q: "Do you offer custom wedding card design services?",
-      a: "Yes, we specialize in custom wedding invitation design and printing. Our services include traditional Tamil wedding cards, modern minimalist and bilingual designs, rich multicolour printing on premium card stocks, die-cut shapes, and complete design consultation. We work with you to create unique invitations that match your wedding theme and budget."
-    },
-    {
-      q: "What is the minimum order quantity for offset printing?",
-      a: "For offset printing, we typically recommend a minimum of 500 pieces for cost-effectiveness, as offset printing is ideal for bulk orders. For smaller quantities (less than 500), we also offer quick short-run printing with no large minimum order. Contact us to discuss your specific needs."
-    },
-    {
-      q: "Do you provide express or urgent printing services?",
-      a: "Yes, we offer express printing services for urgent orders. Turnaround time depends on the complexity, quantity, and type of printing required. For simple jobs, we can deliver within 24-48 hours. Contact us directly at +91 9994466277 to discuss your timeline and we will do our best to accommodate your urgent requirements."
-    },
-    {
-      q: "What paper quality and finishing options are available?",
-      a: "We offer a wide range of paper options including art paper (various GSM), maplitho, bond paper, card stock, textured papers, pearl card stocks, vinyl and PVC. Finishing options include lamination (gloss/matte), die cutting to any shape, punching, perforation, numbering, calendar binding and various book binding methods."
-    },
-    {
-      q: "Do you offer bag printing services for businesses?",
-      a: "Yes, we offer comprehensive bag printing services including paper bag printing (all sizes), cloth bag printing, cotton bag printing, jute bag printing, non-woven bag printing, carry bag printing, shopping bag printing, logo bag printing, gift bag printing, and promotional bag printing. We can print your logo, brand name, and designs on eco-friendly bags for businesses, events, and promotional purposes."
-    },
-    {
-      q: "Can you handle bulk printing orders for businesses?",
-      a: "Absolutely! We specialize in bulk printing orders for businesses, organizations, and institutions. Our offset printing technology is perfect for large volume orders, offering consistent quality and competitive pricing. We offer special discounts for bulk orders. Whether you need 1,000 or 100,000 pieces, we have the capacity and expertise to deliver on time."
-    },
-    {
-      q: "What makes Raja Ganapathi Offset different from other printing presses?",
-      a: `Our ${YEARS}+ years of experience, commitment to quality, competitive pricing, fast turnaround times, complete in-house facilities, expert design team, modern printing equipment, wide range of services under one roof, and thousands of satisfied customers make us the preferred choice in Bhavani and Erode district. We combine traditional craftsmanship with modern technology to deliver exceptional results every time.`
-    },
-  ]
-
   return (
     <section className="py-16 md:py-24 bg-white">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -740,7 +702,7 @@ function CTASection() {
           Ready to Start Your Printing Project?
         </h2>
         <p className="text-xl md:text-2xl text-white/75 mb-8 max-w-3xl mx-auto">
-          Call us or walk in. We have been printing in Bhavani for over {YEARS} years.
+          Call us or walk in.
         </p>
 
         <div className="flex flex-wrap justify-center gap-4 mb-12">

@@ -3,14 +3,7 @@ import type { Metadata, Viewport } from "next"
 import { Inter, Fraunces, Noto_Sans_Tamil, Noto_Serif_Tamil } from "next/font/google"
 import Script from "next/script"
 import "./globals.css"
-import {
-  SITE_CONFIG,
-  CONTACT_INFO,
-  PRIMARY_KEYWORDS,
-  LOCATION_KEYWORDS,
-  SERVICE_KEYWORDS,
-  LONGTAIL_KEYWORDS,
-} from "@/lib/seo-config"
+import { SITE_CONFIG, CONTACT_INFO } from "@/lib/seo-config"
 import { getSiteWideStructuredData } from "@/lib/structured-data"
 import { LanguageProvider } from "@/contexts/language-context"
 
@@ -48,29 +41,12 @@ const tamilSerif = Noto_Serif_Tamil({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.domain),
   title: {
-    default: "Raja Ganapathi Offset — Multicolour Offset Printing Press in Bhavani, Erode | Wedding Cards, Calendars, Visiting Cards, Stickers",
-    template: `%s | ${SITE_CONFIG.name} | Printing Press Bhavani Erode`,
+    default: "Offset Printing Press in Bhavani, Erode | Raja Ganapathi Offset",
+    template: `%s | ${SITE_CONFIG.name}`,
   },
   description:
-    "Multicolour offset printing press in Bhavani, Erode since 1997. Tamil wedding invitations, digital & PVC visiting cards, monthly & daily calendars, die-cut sticker labels, brochures and books. Call +91 99944 66277.",
+    "Multicolour offset printing press in Bhavani, Erode. Wedding cards, PVC visiting cards, calendars, sticker labels and books. Call +91 99944 66277.",
   applicationName: SITE_CONFIG.name,
-  keywords: [
-    ...PRIMARY_KEYWORDS,
-    ...LOCATION_KEYWORDS,
-    ...SERVICE_KEYWORDS,
-    ...LONGTAIL_KEYWORDS,
-    "best offset printing press bhavani",
-    "best printing press in erode",
-    "wedding card printer bhavani",
-    "marriage invitation card bhavani tamil",
-    "rajaganapathi offset bhavani erode",
-    "raja ganapathi printers bhavani",
-    "premium printing tamil nadu",
-    "calendar printing bhavani",
-    "pvc visiting card bhavani",
-    "cmyk offset printing erode",
-    "bilingual tamil wedding invitations",
-  ],
   authors: [{ name: SITE_CONFIG.legalName, url: SITE_CONFIG.domain }],
   creator: SITE_CONFIG.legalName,
   publisher: SITE_CONFIG.legalName,
@@ -82,7 +58,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title:
-      "Raja Ganapathi Offset — Offset Printing Press in Bhavani, Erode (Since 1997)",
+      "Raja Ganapathi Offset — Offset Printing Press in Bhavani, Erode",
     description:
       "Wedding cards, digital & PVC visiting cards, monthly & daily calendars, die-cut sticker labels and multicolour offset printing in Bhavani, Erode.",
     url: SITE_CONFIG.domain,
@@ -97,18 +73,10 @@ export const metadata: Metadata = {
     title:
       "Raja Ganapathi Offset — Offset Printing Press in Bhavani, Erode",
     description:
-      "Wedding cards, visiting cards, calendars, sticker labels & offset printing in Bhavani, Erode. Since 1997.",
-    creator: "@rajaganapathioffset",
-    site: "@rajaganapathioffset",
+      "Wedding cards, visiting cards, calendars, sticker labels & offset printing in Bhavani, Erode.",
   },
-  alternates: {
-    canonical: SITE_CONFIG.domain,
-    languages: {
-      "en-IN": SITE_CONFIG.domain,
-      "ta-IN": `${SITE_CONFIG.domain}/ta`,
-      "x-default": SITE_CONFIG.domain,
-    },
-  },
+  // No canonical here: a layout-level canonical is inherited by every page that
+  // does not set its own (including 404s), pointing them all at the homepage.
   robots: {
     index: true,
     follow: true,
@@ -125,9 +93,9 @@ export const metadata: Metadata = {
     google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION,
     yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION,
     yahoo: process.env.NEXT_PUBLIC_YAHOO_VERIFICATION,
-    other: {
-      "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION || "",
-    },
+    ...(process.env.NEXT_PUBLIC_BING_VERIFICATION
+      ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } }
+      : {}),
   },
   category: "Printing Services",
   classification: "Offset Printing Press, Commercial Printer, Wedding Card Printer",
@@ -150,7 +118,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  // WebSite + Organization + LocalBusiness only. Page-specific schemas
+  // WebSite + LocalBusiness only. Page-specific schemas
   // (FAQPage, ItemList, breadcrumbs…) are injected by each page so markup
   // always matches visible content.
   const structuredData = getSiteWideStructuredData()
@@ -190,8 +158,6 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-title" content="Raja Ganapathi Offset" />
         <meta name="format-detection" content="telephone=yes" />
 
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://www.google.com" />
 
         {/* favicon.ico fallback; modern icon, apple-icon and web manifest are

@@ -11,9 +11,9 @@ import { SITE_CONFIG } from "@/lib/seo-config"
 const url = `${SITE_CONFIG.domain}/printing-press`
 
 export const metadata: Metadata = {
-  title: "Printing Press Near You — Bhavani, Erode & Across the District",
+  title: "Printing Press for Erode District Towns",
   description:
-    "Raja Ganapathi Offset serves Bhavani, Erode, Komarapalayam, Gobichettipalayam, Anthiyur, Sathyamangalam and Perundurai with offset, wedding card, visiting card, calendar and sticker label printing since 1997.",
+    "One press in Bhavani serving Erode, Komarapalayam, Gobichettipalayam, Anthiyur, Sathyamangalam and Perundurai. Offset, wedding cards and calendars.",
   alternates: { canonical: url },
   openGraph: {
     title: `Printing Press Locations | ${SITE_CONFIG.name}`,
@@ -29,7 +29,7 @@ const flagship = {
   name: "Bhavani",
   tamilName: "பவானி",
   summary:
-    "Our home press since 1997 — the full offset floor, showroom and pickup point. The heart of everything we print.",
+    "Our home press — the full offset floor, showroom and pickup point. The heart of everything we print.",
   flag: true,
 }
 

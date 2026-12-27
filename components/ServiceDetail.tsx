@@ -17,6 +17,8 @@ import { getServiceHeroVisual } from "@/lib/hero-prints"
 import Footer from "@/components/Footer"
 import SmoothScroll from "@/components/smooth-scroll"
 import type { Service } from "@/lib/services-data"
+import { SERVICE_FACTS } from "@/lib/service-facts"
+import { getGuideForService } from "@/lib/guides-data"
 
 const ease = [0.16, 1, 0.3, 1] as const
 
@@ -27,6 +29,9 @@ export default function ServiceDetail({
   service: Service
   related: Service[]
 }) {
+  const summary = SERVICE_FACTS[service.slug]
+  const guide = getGuideForService(service.slug)
+
   return (
     <SmoothScroll>
       <div className="min-h-screen bg-ink-50 overflow-x-clip">
@@ -47,6 +52,35 @@ export default function ServiceDetail({
             {...getServiceHeroVisual(service.slug, service.hero)}
             tint={service.tint}
           />
+
+          {/* At a glance: a direct answer first, in plain HTML with no reveal
+              animation, so people and AI assistants can read it immediately. */}
+          {summary && (
+            <section className="border-t border-ink-200 bg-white pt-16 md:pt-20">
+              <div className="container-apple-wide">
+                <h2 className="font-display text-[clamp(24px,2.6vw,34px)] font-semibold leading-tight tracking-[-0.02em] text-ink-900">
+                  {service.name} in Bhavani, Erode
+                </h2>
+                <p className="mt-4 max-w-3xl text-[18px] leading-[1.6] text-ink-700">{summary.answer}</p>
+                <dl className="mt-8 grid gap-x-10 border-t border-ink-200 sm:grid-cols-2 lg:grid-cols-4">
+                  {[...summary.facts, { label: "Where", value: "24 Palani Andavar Kovil Street, Bhavani" }].map((f) => (
+                    <div key={f.label} className="border-b border-ink-200 py-4 lg:border-b-0">
+                      <dt className="text-[13.5px] text-ink-500">{f.label}</dt>
+                      <dd className="mt-1 text-[16px] font-medium leading-snug text-ink-900">{f.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {guide && (
+                  <p className="mt-6 text-[15.5px] text-ink-600">
+                    Not sure yet? Read:{" "}
+                    <Link href={`/guides/${guide.slug}`} className="font-medium text-accent hover:underline">
+                      {guide.title}
+                    </Link>
+                  </p>
+                )}
+              </div>
+            </section>
+          )}
 
           {/* ------------------------------------------------------------ Overview */}
           <section className="bg-white py-24 md:py-32">

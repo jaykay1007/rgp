@@ -3,6 +3,8 @@ import { ArrowRight, Home } from "lucide-react"
 import Header from "@/components/Header"
 import Footer from "@/components/Footer"
 
+export const metadata = { title: "Page not found", robots: { index: false, follow: true } }
+
 // Next returns a 404 status for this route, so it is not indexed.
 export default function NotFound() {
   return (

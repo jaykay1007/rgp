@@ -11,6 +11,8 @@ export type Location = {
   name: string
   /** Town name in Tamil (for alternateName + intro) */
   tamilName: string
+  /** Revenue district, when it is not Erode */
+  district?: string
   /** ~how far / how we reach them from the Bhavani press */
   reach: string
   /** Hero subtitle */
@@ -41,7 +43,7 @@ export const locations: Location[] = [
     summary:
       "Trusted printing press serving Erode city with offset printing, wedding cards, visiting cards, calendars and sticker labels — delivered fast.",
     intro:
-      `Erode businesses, textile houses and families have relied on Raja Ganapathi Offset for over ${new Date().getFullYear() - 1997} years. From our Bhavani press — minutes from Erode — we print true CMYK offset, wedding invitations, visiting cards, calendars, sticker labels, brochures and bill books, with same-day pickup and next-day delivery across the city.`,
+      `Erode businesses, textile houses and families have relied on Raja Ganapathi Offset. From our Bhavani press — minutes from Erode — we print true CMYK offset, wedding invitations, visiting cards, calendars, sticker labels, brochures and bill books, with same-day pickup and next-day delivery across the city.`,
     nearbyAreas: ["Erode Bus Stand", "Surampatti", "Veerappanchatram", "Chithode", "Solar", "Periya Semur"],
     popular: ["wedding-invitations", "visiting-cards", "multicolour-offset-printing", "brochures"],
     faqs: [
@@ -54,7 +56,8 @@ export const locations: Location[] = [
   {
     slug: "komarapalayam",
     name: "Komarapalayam",
-    tamilName: "கோமாரபாளையம்",
+    tamilName: "குமாரபாளையம்",
+    district: "Namakkal",
     reach: "Regular delivery to Komarapalayam's textile cluster",
     tagline: "Printing for Komarapalayam's textile trade — sample books, shade cards, labels and brochures.",
     summary:
@@ -80,7 +83,7 @@ export const locations: Location[] = [
       "Printing press serving Gobichettipalayam (Gobi) — wedding invitations, visiting cards, business stationery and multicolour offset printing.",
     intro:
       "From weddings to businesses, Gobichettipalayam (Gobi) chooses Raja Ganapathi Offset for quality print. We craft Tamil wedding invitations, digital & PVC visiting cards, calendars, letterheads, bill books and brochures, with delivery across Gobi and the surrounding towns from our Bhavani press.",
-    nearbyAreas: ["Gobi Bus Stand", "Nambiyur", "Kolappalur", "Karattadipalayam", "Modakkurichi"],
+    nearbyAreas: ["Gobi Bus Stand", "Nambiyur", "Kolappalur", "Karattadipalayam"],
     popular: ["wedding-invitations", "visiting-cards", "business-stationery", "brochures"],
     faqs: [
       { q: "Do you print wedding cards for Gobi weddings?", a: "Yes — traditional and modern multicolour wedding invitations with die-cut options, in Tamil and English." },

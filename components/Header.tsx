@@ -31,7 +31,7 @@ const megaMenu: Record<string, MegaItem[]> = {
     { label: "Bhavani Jamakkalam Brochures", href: "/services/bhavani-jamakkalam-brochures", desc: "Heritage handloom marketing" },
   ],
   Locations: [
-    { label: "Bhavani", href: "/printing-press-bhavani-erode", desc: "Our home, since 1997" },
+    { label: "Bhavani", href: "/printing-press-bhavani-erode", desc: "Our home press" },
     { label: "Erode", href: "/printing-press/erode", desc: "Across the district" },
     { label: "Komarapalayam", href: "/printing-press/komarapalayam", desc: "Textile capital" },
     { label: "Gobichettipalayam", href: "/printing-press/gobichettipalayam", desc: "Weddings & business" },

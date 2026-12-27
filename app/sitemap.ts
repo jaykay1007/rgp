@@ -1,46 +1,39 @@
 import type { MetadataRoute } from "next"
-import { SITE_CONFIG } from "@/lib/seo-config"
-import { serviceSlugs } from "@/lib/services-data"
+import { CONTENT_UPDATED, SITE_CONFIG } from "@/lib/seo-config"
+import { services } from "@/lib/services-data"
 import { locationSlugs } from "@/lib/locations-data"
+import { guides } from "@/lib/guides-data"
 
 // Single canonical domain (SITE_CONFIG.domain) so the sitemap can never
-// disagree with the canonical/OG/structured-data signals.
+// disagree with the canonical/OG/structured-data signals. changeFrequency and
+// priority are left out on purpose: Google ignores both.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = SITE_CONFIG.domain
-  const now = new Date()
+  const base = SITE_CONFIG.domain
+  const languages = { "en-IN": base, "ta-IN": `${base}/ta`, "x-default": base }
+  const page = (path: string) => ({ url: `${base}${path}`, lastModified: CONTENT_UPDATED })
 
-  const staticRoutes: MetadataRoute.Sitemap = [
-    {
-      url: `${baseUrl}/`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 1.0,
-      alternates: { languages: { "ta-IN": `${baseUrl}/ta` } },
-    },
-    { url: `${baseUrl}/ta`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${baseUrl}/services`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    {
-      url: `${baseUrl}/printing-press-bhavani-erode`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    { url: `${baseUrl}/printing-press`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+  return [
+    { url: base, lastModified: CONTENT_UPDATED, alternates: { languages } },
+    { ...page("/ta"), alternates: { languages } },
+    page("/services"),
+    page("/printing-press-bhavani-erode"),
+    page("/printing-press"),
+    page("/guides"),
+    ...services.map((s) => {
+      // Real photographs only; the SVG plates are decoration, not image results.
+      const images = [s.hero, ...s.gallery]
+        .map((i) => i.src)
+        .filter((src) => src.startsWith("/") && !src.endsWith(".svg"))
+      return {
+        ...page(`/services/${s.slug}`),
+        ...(images.length ? { images: [...new Set(images)].map((src) => `${base}${src}`) } : {}),
+      }
+    }),
+    ...locationSlugs.map((slug) => page(`/printing-press/${slug}`)),
+    ...guides.map((g) => ({
+      url: `${base}/guides/${g.slug}`,
+      lastModified: g.updated,
+      images: [`${base}${g.image.src}`],
+    })),
   ]
-
-  const serviceRoutes: MetadataRoute.Sitemap = serviceSlugs.map((slug) => ({
-    url: `${baseUrl}/services/${slug}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }))
-
-  const locationRoutes: MetadataRoute.Sitemap = locationSlugs.map((slug) => ({
-    url: `${baseUrl}/printing-press/${slug}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }))
-
-  return [...staticRoutes, ...serviceRoutes, ...locationRoutes]
 }

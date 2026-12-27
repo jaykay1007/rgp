@@ -128,7 +128,7 @@ export default function PageHero({
           )}
 
           <h1 className="max-w-[900px] text-balance font-display text-[clamp(34px,6.2vw,84px)] font-bold leading-[1.04] tracking-[-0.04em]">
-            <span className="block">{titleWords.map((w, i) => word(w, i, i === titleWords.length - 1))}</span>
+            <span className="block">{titleWords.map((w, i) => word(w, i, i === titleWords.length - 1))}</span>{" "}
             {accent && (
               <span className="block">
                 {accentWords.map((w, i) => word(w, titleWords.length + i, i === accentWords.length - 1, true))}
@@ -174,7 +174,9 @@ export default function PageHero({
           {stats && (
             <motion.dl
               {...fade(afterHeadline + 0.25)}
-              className="mt-10 grid w-full max-w-[640px] grid-cols-2 gap-y-6 sm:grid-cols-4 sm:divide-x sm:divide-ink-300/70"
+              className={`mt-10 grid w-full gap-y-6 sm:divide-x sm:divide-ink-300/70 ${
+                stats.length === 3 ? "max-w-[520px] grid-cols-3" : "max-w-[640px] grid-cols-2 sm:grid-cols-4"
+              }`}
             >
               {stats.map((s) => (
                 <div key={s.label} className="px-2 text-center">

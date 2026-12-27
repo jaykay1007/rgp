@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 import LocationDetail from "@/components/LocationDetail"
 import { getLocation, locationSlugs } from "@/lib/locations-data"
 import { getService } from "@/lib/services-data"
-import { SITE_CONFIG, CONTACT_INFO } from "@/lib/seo-config"
+import { SITE_CONFIG } from "@/lib/seo-config"
 import type { Service } from "@/lib/services-data"
 
 interface LocationPageProps {
@@ -18,14 +18,13 @@ export async function generateMetadata({ params }: LocationPageProps): Promise<M
   const loc = getLocation((await params).location)
   if (!loc) return { title: "Location not found" }
 
-  const title = `Printing Press in ${loc.name}, Erode`
-  const description = `${loc.summary} Raja Ganapathi Offset — trusted printing press serving ${loc.name} since ${SITE_CONFIG.foundingYear}. Call +91 99944 66277.`
+  const title = `Printing Press near ${loc.name}`
+  const description = `${loc.summary} Printed in Bhavani. Call +91 99944 66277.`
   const url = `${SITE_CONFIG.domain}/printing-press/${loc.slug}`
 
   return {
     title,
     description,
-    keywords: [...loc.keywords],
     alternates: { canonical: url },
     openGraph: {
       title: `${title} | ${SITE_CONFIG.name}`,
@@ -54,29 +53,23 @@ export default async function LocationPage({ params }: LocationPageProps) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      // A Service by the one Bhavani press, not a separate LocalBusiness: there
+      // is no branch in this town, and duplicate businesses at one address
+      // confuse search engines about which entity is real.
       {
-        "@type": "LocalBusiness",
-        "@id": `${url}#business`,
-        name: `${SITE_CONFIG.legalName} — ${loc.name}`,
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: `Printing services for ${loc.name}`,
+        serviceType: "Offset printing",
         description: loc.summary,
         url,
-        telephone: "+919994466277",
-        email: CONTACT_INFO.email,
-        image: `${SITE_CONFIG.domain}/opengraph-image`,
-        priceRange: "₹₹",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: CONTACT_INFO.address.street,
-          addressLocality: CONTACT_INFO.address.city,
-          addressRegion: CONTACT_INFO.address.state,
-          postalCode: CONTACT_INFO.address.pincode,
-          addressCountry: CONTACT_INFO.address.countryCode,
+        provider: { "@id": `${SITE_CONFIG.domain}/#localbusiness` },
+        areaServed: {
+          "@type": "City",
+          name: loc.name,
+          alternateName: loc.tamilName,
+          containedInPlace: { "@type": "AdministrativeArea", name: `${loc.district ?? "Erode"} district, Tamil Nadu` },
         },
-        areaServed: [
-          { "@type": "City", name: loc.name },
-          ...loc.nearbyAreas.map((a) => ({ "@type": "Place", name: a })),
-        ],
-        parentOrganization: { "@type": "Organization", "@id": `${SITE_CONFIG.domain}/#organization` },
       },
       {
         "@type": "BreadcrumbList",

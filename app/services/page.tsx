@@ -8,7 +8,7 @@ const url = `${SITE_CONFIG.domain}/services`
 export const metadata: Metadata = {
   title: "Printing Services in Bhavani & Erode",
   description:
-    "All printing services from Raja Ganapathi Offset, Bhavani — wedding invitations, digital & PVC visiting cards, calendars, die-cut sticker labels, multicolour offset, brochures, books, bags and jamakkalam collateral. Since 1997.",
+    "Wedding cards, PVC visiting cards, calendars, sticker labels, brochures, books, bags and bill books, printed in Bhavani, Erode.",
   alternates: { canonical: url },
   openGraph: {
     title: `Printing Services | ${SITE_CONFIG.name}`,
@@ -29,7 +29,7 @@ export default function ServicesPage() {
         url,
         name: "Printing Services in Bhavani & Erode",
         description:
-          "All printing services from Raja Ganapathi Offset, Bhavani — since 1997.",
+          "All printing services from Raja Ganapathi Offset, Bhavani.",
         isPartOf: { "@type": "WebSite", "@id": `${SITE_CONFIG.domain}/#website` },
         about: { "@type": "LocalBusiness", "@id": `${SITE_CONFIG.domain}/#localbusiness` },
         inLanguage: "en-IN",

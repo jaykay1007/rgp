@@ -19,7 +19,6 @@ import Footer from "@/components/Footer"
 import SmoothScroll from "@/components/smooth-scroll"
 import type { Location } from "@/lib/locations-data"
 import type { Service } from "@/lib/services-data"
-import { SITE_CONFIG } from "@/lib/seo-config"
 import { buildHeroDeck } from "@/lib/hero-prints"
 
 const ease = [0.16, 1, 0.3, 1] as const
@@ -45,7 +44,7 @@ export default function LocationDetail({
               { label: location.name },
             ]}
             eyebrow={`Printing Press · ${location.tamilName}`}
-            title="Printing Press in"
+            title="Printing Press near"
             accent={location.name}
             subtitle={location.tagline}
             secondary={{ label: "All locations", href: "/printing-press" }}
@@ -156,7 +155,7 @@ export default function LocationDetail({
               </Reveal>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {[
-                  { t: `${SITE_CONFIG.yearsInBusiness}+ years on press`, d: "A trusted Bhavani–Erode printer since 1997." },
+                  { t: "A local press", d: "A trusted Bhavani–Erode printer." },
                   { t: "Multicolour offset", d: "Four-colour (CMYK) offset for crisp, even print." },
                   { t: "Fast local delivery", d: location.reach + "." },
                   { t: "Fair, clear rates", d: "Clear pricing for short and long runs alike." },

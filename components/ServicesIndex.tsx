@@ -38,8 +38,7 @@ export default function ServicesIndex() {
             subtitle={
               <>
                 {services.length} dedicated services — from wedding invitations and visiting cards to
-                calendars, die-cut sticker labels and Bhavani jamakkalam collateral. Printed in Bhavani,
-                trusted across Erode district since 1997.
+                calendars, die-cut sticker labels and Bhavani jamakkalam collateral. Printed in Bhavani.
               </>
             }
           />

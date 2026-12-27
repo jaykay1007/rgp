@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Header from "@/components/Header"
 import Hero from "@/components/Hero"
 import Services from "@/components/Services"
@@ -12,6 +13,18 @@ import Contact from "@/components/Contact"
 import Footer from "@/components/Footer"
 import SmoothScroll from "@/components/smooth-scroll"
 import { getHomePageStructuredData } from "@/lib/structured-data"
+import { SITE_CONFIG } from "@/lib/seo-config"
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: SITE_CONFIG.domain,
+    languages: {
+      "en-IN": SITE_CONFIG.domain,
+      "ta-IN": `${SITE_CONFIG.domain}/ta`,
+      "x-default": SITE_CONFIG.domain,
+    },
+  },
+}
 
 export default function Home() {
   return (

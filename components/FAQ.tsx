@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { motion, useInView, AnimatePresence } from "framer-motion"
+import { motion, useInView } from "framer-motion"
 import { Plus } from "lucide-react"
 import { FAQ_DATA } from "@/lib/seo-config"
 
@@ -52,6 +52,7 @@ export default function FAQ() {
                   onClick={() => setOpen(isOpen ? null : i)}
                   className="w-full flex items-start justify-between gap-6 py-6 text-left group"
                   aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${i}`}
                 >
                   <h3 className="text-[17px] md:text-[20px] font-display font-semibold text-ink-900 tracking-[-0.01em] group-hover:text-accent transition-colors">
                     {q.question}
@@ -67,21 +68,18 @@ export default function FAQ() {
                     />
                   </span>
                 </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <p className="pb-6 pr-12 text-[15px] md:text-[16px] text-ink-600 leading-[1.6]">
-                        {q.answer}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {/* Always rendered: crawlers and AI assistants do not click, so an
+                    answer that only mounts on open is invisible to them. */}
+                <div
+                  id={`faq-answer-${i}`}
+                  className={`grid transition-[grid-template-rows,opacity,visibility] duration-500 ease-out ${
+                    isOpen ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="pb-6 pr-12 text-[15px] md:text-[16px] text-ink-600 leading-[1.6]">{q.answer}</p>
+                  </div>
+                </div>
               </motion.div>
             )
           })}

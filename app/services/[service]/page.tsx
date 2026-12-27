@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import ServiceDetail from "@/components/ServiceDetail"
 import { getService, getRelatedServices, serviceSlugs } from "@/lib/services-data"
-import { SITE_CONFIG, getFullAddress } from "@/lib/seo-config"
+import { SITE_CONFIG, SERVICE_AREAS } from "@/lib/seo-config"
 
 interface ServicePageProps {
   params: Promise<{ service: string }>
@@ -19,13 +19,12 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   }
 
   const title = `${service.name} in Bhavani & Erode`
-  const description = `${service.summary} ${service.name} by Raja Ganapathi Offset, a trusted printing press in Bhavani, Erode since ${SITE_CONFIG.foundingYear}. Call +91 99944 66277.`
+  const description = `${service.summary} Bhavani, Erode. Call +91 99944 66277.`
   const url = `${SITE_CONFIG.domain}/services/${service.slug}`
 
   return {
     title,
     description,
-    keywords: [...service.keywords],
     alternates: { canonical: url },
     openGraph: {
       title: `${service.name} | ${SITE_CONFIG.name}`,
@@ -61,13 +60,8 @@ export default async function ServicePage({ params }: ServicePageProps) {
         name: service.name,
         serviceType: service.name,
         description: service.summary,
-        provider: {
-          "@type": "LocalBusiness",
-          name: SITE_CONFIG.legalName,
-          telephone: "+919994466277",
-          address: getFullAddress(),
-        },
-        areaServed: ["Bhavani", "Erode", "Komarapalayam", "Anthiyur", "Gobi", "Sathyamangalam"],
+        provider: { "@id": `${SITE_CONFIG.domain}/#localbusiness` },
+        areaServed: SERVICE_AREAS.map((a) => ({ "@type": "City", name: a.name })),
         url: `${SITE_CONFIG.domain}/services/${service.slug}`,
       },
       {
@@ -76,7 +70,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
         url: `${SITE_CONFIG.domain}/services/${service.slug}`,
         name: `${service.name} in Bhavani & Erode`,
         description: service.summary,
-        primaryImageOfPage: service.hero.src,
+        primaryImageOfPage: { "@type": "ImageObject", url: `${SITE_CONFIG.domain}${service.hero.src}` },
         isPartOf: { "@type": "WebSite", "@id": `${SITE_CONFIG.domain}/#website` },
         about: { "@type": "LocalBusiness", "@id": `${SITE_CONFIG.domain}/#localbusiness` },
         inLanguage: "en-IN",

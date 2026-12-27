@@ -52,7 +52,7 @@ export const translations = {
     // Why Choose Us Section
     "whyChooseUs.title": "Why Choose Raja Ganapathi Offset Printers",
     "whyChooseUs.description":
-      "With decades of experience and a commitment to quality, we are your trusted partner for all printing needs.",
+      "With a commitment to quality, we are your trusted partner for all printing needs.",
 
     // Contact Section
     "contact.title": "Let's Connect",
@@ -118,7 +118,7 @@ export const translations = {
     // Why Choose Us Section
     "whyChooseUs.title": "ராஜா கணபதி ஆஃப்செட் பிரிண்டர்ஸை ஏன் தேர்வு செய்ய வேண்டும்",
     "whyChooseUs.description":
-      "பல ஆண்டுகால அனுபவம் மற்றும் தரத்திற்கான அர்ப்பணிப்புடன், அனைத்து அச்சுப்பதிப்பு தேவைகளுக்கும் நாங்கள் உங்கள் நம்பகமான கூட்டாளி.",
+      "தரத்திற்கான அர்ப்பணிப்புடன், அனைத்து அச்சுப்பதிப்பு தேவைகளுக்கும் நாங்கள் உங்கள் நம்பகமான கூட்டாளி.",
 
     // Contact Section
     "contact.title": "தொடர்பு கொள்ளுங்கள்",
